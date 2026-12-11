@@ -1,0 +1,58 @@
+:host { display: block; }
+.bar { padding-right: 36rpx; padding-left: 34rpx; }
+.bar--brand { padding-left: 58rpx; }
+.bar-row { display: flex; justify-content: space-between; align-items: center; min-height: 76rpx; }
+.bar-start { display: flex; align-items: center; min-width: 0; }
+.heading {
+  color: #24201e;
+  font-family: 'Local Song', 'Songti SC', STSong, SimSun, 'Noto Serif CJK SC', serif;
+  font-size: 53rpx;
+  font-weight: 700;
+  line-height: 1.28;
+}
+.bar--brand .heading { font-size: 65rpx; letter-spacing: 1rpx; }
+.drawer {
+  width: 58rpx;
+  height: 54rpx;
+  flex: none;
+  margin-right: 27rpx;
+  border: 3rpx solid #24201e;
+  border-radius: 7rpx;
+  box-sizing: content-box;
+}
+.drawer view { position: relative; height: 50%; box-sizing: border-box; }
+.drawer view + view { border-top: 3rpx solid #24201e; }
+.drawer view::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6rpx;
+  height: 6rpx;
+  background: #24201e;
+  border-radius: 50%;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+.nav-back, .nav-action {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 74rpx;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  line-height: 1;
+}
+.nav-back::after, .nav-action::after { border: 0; }
+.nav-back { width: 56rpx; margin-left: -12rpx; margin-right: 17rpx; }
+.back-chevron {
+  width: 27rpx;
+  height: 27rpx;
+  border-left: 3rpx solid #24201e;
+  border-bottom: 3rpx solid #24201e;
+  transform: translateX(5rpx) rotate(45deg);
+}
+.nav-action { padding: 0 10rpx; color: #7b2938; font-size: 32rpx; }

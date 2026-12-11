@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "batch-undo": "/components/batch-undo/index"
+  }
+}

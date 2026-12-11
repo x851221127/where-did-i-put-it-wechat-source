@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "private-photo": "/components/private-photo/index"
+  }
+}

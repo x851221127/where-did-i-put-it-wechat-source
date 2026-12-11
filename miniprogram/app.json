@@ -1,0 +1,13 @@
+{
+  "pages": ["pages/home/index", "pages/editor/index", "pages/detail/index", "pages/family/index", "pages/boxes/index", "pages/audit/index", "pages/merge/index"],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "收哪儿了",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f5f1",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

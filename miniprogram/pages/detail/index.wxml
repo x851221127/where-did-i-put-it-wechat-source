@@ -1,0 +1,78 @@
+<top-bar back="{{true}}" action="{{item && !item.archive && !moving && !lending ? '编辑' : ''}}" locked="{{savingMove || sharing || statusBusy}}" bind:back="goBack" bind:action="edit" />
+
+<view wx:if="{{loading}}" class="state">正在加载物品…</view>
+<view wx:elif="{{error}}" class="state">
+  <text>{{error}}</text>
+  <button class="text-button state-action" bindtap="loadRecord">重试</button>
+</view>
+
+<view wx:elif="{{item}}" class="detail">
+  <text class="detail-name song" aria-role="heading">{{item.name}}</text>
+  <text wx:if="{{aliasLabel}}" class="aliases muted">也叫 {{aliasLabel}}</text>
+  <view wx:if="{{item.hasPhoto}}" class="detail-photo">
+    <private-photo record-id="{{item._id}}" revision="{{item.revision}}" label="{{item.name}}" retryable="{{true}}" />
+  </view>
+  <view wx:if="{{item.archive}}" class="life-panel">
+    <text>已归档 · {{item.archive.by}} · {{archiveTime}}</text>
+    <button class="text-button" disabled="{{statusBusy}}" bindtap="toggleArchive">恢复到日常清单</button>
+  </view>
+  <view wx:if="{{item.loan}}" class="life-panel">
+    <text>借给 {{item.loan.borrower}}</text><text class="muted">借出日期 {{item.loan.date}}</text>
+    <button wx:if="{{!moving && !item.archive}}" class="text-button" disabled="{{statusBusy || sharing}}" data-mode="return" bindtap="startMove">登记归还</button>
+  </view>
+  <view class="location-block">
+    <text class="location-label muted">{{item.loan ? '原存放位置' : '存放位置'}}</text>
+    <view class="location-path">
+      <view class="pin" aria-hidden="true"></view>
+      <text>{{item.room}} <text class="path-separator">›</text> {{item.location}}</text>
+    </view>
+    <button wx:if="{{!moving && !item.archive && !item.loan && !lending}}" class="text-button move-link" disabled="{{sharing}}" bindtap="startMove">{{item.boxId ? '从箱中取出' : '换个位置'}}</button>
+    <view wx:if="{{moving}}" class="move-form">
+      <text class="muted">{{returning ? '归还到哪个房间' : '新房间'}}</text>
+      <input class="move-input" data-field="moveRoom" value="{{moveRoom}}" bindinput="updateMove" disabled="{{savingMove || statusBusy}}" maxlength="24" placeholder="填写或点选房间" aria-label="新房间" />
+      <scroll-view wx:if="{{roomOptions.length}}" scroll-x class="room-options">
+        <button wx:for="{{roomOptions}}" wx:key="*this" class="room-choice" data-room="{{item}}" bindtap="pickMoveRoom" disabled="{{savingMove || statusBusy}}">{{item}}</button>
+      </scroll-view>
+      <text class="muted">{{returning ? '放回位置' : '新位置'}}</text>
+      <input class="move-input" data-field="moveLocation" value="{{moveLocation}}" bindinput="updateMove" disabled="{{savingMove || statusBusy}}" maxlength="100" placeholder="例如：鞋柜第二层" aria-label="新位置" />
+      <scroll-view wx:if="{{locationOptions.length}}" scroll-x class="room-options">
+        <button wx:for="{{locationOptions}}" wx:key="*this" class="room-choice" data-location="{{item}}" bindtap="pickMoveLocation" disabled="{{savingMove || statusBusy}}">{{item}}</button>
+      </scroll-view>
+      <text wx:if="{{moveError}}" class="move-error" aria-role="alert">{{moveError}}</text>
+      <view class="move-actions">
+        <button class="text-button" disabled="{{savingMove || statusBusy}}" bindtap="cancelMove">取消</button>
+        <button class="primary-button" loading="{{savingMove || statusBusy}}" disabled="{{savingMove || statusBusy}}" bindtap="confirmMove">{{returning ? '确认归还' : (item.boxId ? '确认取出' : '保存位置')}}</button>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{lending}}" class="life-panel">
+    <text>借用人</text>
+    <input class="move-input" value="{{borrower}}" data-field="borrower" bindinput="updateLoan" maxlength="40" placeholder="姓名或称呼" disabled="{{statusBusy}}" />
+    <text>借出日期</text>
+    <picker mode="date" value="{{loanDate}}" data-field="loanDate" bindchange="updateLoan" disabled="{{statusBusy}}"><view class="date-value">{{loanDate}}　›</view></picker>
+    <view class="move-actions"><button class="text-button" disabled="{{statusBusy}}" bindtap="cancelLend">取消</button><button class="primary-button" disabled="{{statusBusy}}" bindtap="lend">确认借出</button></view>
+  </view>
+  <view wx:if="{{statusError}}" class="move-error" aria-role="alert">{{statusError}}</view>
+  <view wx:if="{{item.moves.length}}" class="move-history">
+    <text class="muted">最近移位</text>
+    <block wx:for="{{item.moves}}" wx:key="revision" wx:for-item="move">
+      <view wx:if="{{!index || showHistory}}" class="move-entry">
+        <text>{{move.actor}} · {{move.timeLabel}}</text>
+        <text>{{move.fromRoom}} › {{move.fromLocation}} → {{move.room}} › {{move.location}}</text>
+      </view>
+    </block>
+    <button wx:if="{{item.moves.length > 1}}" class="text-button" bindtap="toggleHistory">{{showHistory ? '收起' : '查看移位记录'}}</button>
+  </view>
+  <view class="saved-status muted">
+    <view class="cloud-icon" aria-hidden="true"><view class="cloud-top"></view><view class="check"></view></view>
+    <text>{{item.familyId ? '家庭成员可查看和编辑' : '仅自己可见'}}</text>
+  </view>
+  <view wx:if="{{!item.archive && !moving && !lending}}" class="detail-actions">
+    <button class="text-button" disabled="{{sharing || statusBusy}}" bindtap="addHere">在这里再记一件</button>
+    <button wx:if="{{!item.loan}}" class="text-button" disabled="{{sharing || statusBusy}}" bindtap="packItem">{{item.boxId ? '换个收纳箱' : '放入收纳箱'}}</button>
+    <button wx:if="{{!item.loan}}" class="text-button" disabled="{{sharing || statusBusy}}" bindtap="startLend">登记借出</button>
+    <button class="text-button" disabled="{{sharing || statusBusy}}" bindtap="toggleArchive">归档物品</button>
+  </view>
+  <button wx:if="{{!item.familyId && !item.archive && !moving && !lending}}" class="text-button" bindtap="shareToFamily" disabled="{{sharing || statusBusy}}">移入家庭物品</button>
+  <view wx:if="{{shareError}}" class="muted">{{shareError}}</view>
+</view>

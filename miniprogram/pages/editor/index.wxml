@@ -1,0 +1,75 @@
+<top-bar title="{{editing ? '编辑物品' : '记一下'}}" back="{{true}}" locked="{{saving}}" bind:back="goBack" />
+
+<view wx:if="{{loading}}" class="state">正在加载物品…</view>
+<view wx:elif="{{loadError}}" class="state">
+  <text>{{loadError}}</text>
+  <button class="text-button state-action" bindtap="loadRecord">重试</button>
+</view>
+
+<view wx:elif="{{conflicts.length}}" class="editor">
+  <text class="song">选择要保留的修改</text>
+  <view wx:for="{{conflicts}}" wx:key="field" class="conflict-field">
+    <text class="field-label">{{item.label}}</text>
+    <button class="version {{item.choice === 'mine' ? 'picked' : ''}}" data-field="{{item.field}}" data-choice="mine" bindtap="chooseVersion">
+      <text>我的修改 · {{item.mine}}</text>
+      <view wx:if="{{item.field === 'photo' && selectedPath}}" class="version-photo"><private-photo temp-path="{{selectedPath}}" /></view>
+    </button>
+    <button class="version {{item.choice === 'cloud' ? 'picked' : ''}}" data-field="{{item.field}}" data-choice="cloud" bindtap="chooseVersion">
+      <text>最新记录 · {{item.cloud}}</text>
+      <view wx:if="{{item.field === 'photo' && latestPhotoId}}" class="version-photo"><private-photo record-id="{{latestPhotoId}}" revision="{{latestRevision}}" /></view>
+    </button>
+  </view>
+  <button class="primary-button" disabled="{{!allChosen}}" bindtap="applyChoices">按选择继续编辑</button>
+</view>
+<view wx:else class="editor">
+  <view wx:if="{{draftLabel}}" class="draft-status">
+    <text>{{draftLabel}}</text><button wx:if="{{hasDraft}}" class="text-button" disabled="{{saving || choosing}}" bindtap="discardDraft">放弃草稿</button>
+  </view>
+  <button class="photo-box" aria-label="{{selectedPath || savedPhotoId ? '更换照片' : '添加照片（选填）'}}" disabled="{{saving || choosing}}" bindtap="choosePhoto">
+    <private-photo record-id="{{savedPhotoId}}" revision="{{photoRevision}}" temp-path="{{selectedPath}}" empty-label="添加照片（选填）" label="物品照片" />
+  </button>
+  <view wx:if="{{selectedPath || savedPhotoId}}" class="photo-controls">
+    <button class="text-button remove-photo" disabled="{{saving || choosing}}" bindtap="removePhoto">移除照片</button>
+    <button class="text-button" disabled="{{saving || choosing}}" bindtap="choosePhoto">更换照片</button>
+  </view>
+
+  <view class="editor-fields {{selectedPath || savedPhotoId ? 'editor-fields--with-photo' : ''}}">
+    <view class="field">
+      <text class="field-label">物品名称</text>
+      <input class="field-input" value="{{name}}" data-field="name" bindinput="updateField" disabled="{{saving}}" maxlength="60" placeholder="例如：相机充电器" placeholder-class="field-placeholder" aria-label="物品名称" />
+    </view>
+    <view wx:if="{{duplicates.length}}" class="duplicates">
+      <text class="field-label">清单里已有同名物品</text>
+      <button wx:for="{{duplicates}}" wx:key="id" class="text-button" data-id="{{item.id}}" bindtap="openDuplicate" disabled="{{saving}}">{{item.name}} · {{item.room}} › {{item.location}}</button>
+      <button class="text-button" bindtap="anotherItem" disabled="{{saving}}">这是另一件，继续录入</button>
+    </view>
+    <view class="field">
+      <text class="field-label">别名（选填）</text>
+      <input class="field-input" value="{{aliasText}}" data-field="aliasText" bindinput="updateField" disabled="{{saving}}" maxlength="340" placeholder="多个叫法用顿号隔开" placeholder-class="field-placeholder" aria-label="物品别名" />
+    </view>
+    <view wx:if="{{boxId}}" class="field"><text class="field-label">所在收纳箱</text><text>{{roomIndex === rooms.length - 1 ? customRoom : rooms[roomIndex]}} › {{location}}</text></view>
+    <view wx:else class="field">
+      <text class="field-label">房间</text>
+      <picker range="{{rooms}}" value="{{roomIndex}}" disabled="{{saving}}" bindchange="selectRoom" aria-label="选择房间">
+        <view class="room-picker {{roomIndex === 0 ? 'field-placeholder' : ''}}">
+          <text>{{rooms[roomIndex]}}</text><view class="down-chevron"></view>
+        </view>
+      </picker>
+      <scroll-view wx:if="{{roomOptions.length}}" scroll-x class="place-options">
+        <button wx:for="{{roomOptions}}" wx:key="*this" class="place-choice" data-value="{{item}}" disabled="{{saving}}" bindtap="useRoom">{{item}}</button>
+      </scroll-view>
+      <input wx:if="{{roomIndex === rooms.length - 1}}" class="field-input custom-room" value="{{customRoom}}" data-field="customRoom" bindinput="updateField" disabled="{{saving}}" maxlength="24" placeholder="填写房间名称" placeholder-class="field-placeholder" aria-label="房间名称" />
+    </view>
+    <view wx:if="{{!boxId}}" class="field">
+      <text class="field-label">具体位置</text>
+      <input class="field-input" value="{{location}}" data-field="location" bindinput="updateField" disabled="{{saving}}" maxlength="100" placeholder="例如：第二个抽屉" placeholder-class="field-placeholder" aria-label="具体位置" />
+      <scroll-view wx:if="{{locationOptions.length}}" scroll-x class="place-options"><button wx:for="{{locationOptions}}" wx:key="*this" class="place-choice" data-value="{{item}}" disabled="{{saving}}" bindtap="useLocation">{{item}}</button></scroll-view>
+    </view>
+  </view>
+
+  <view class="editor-dock bottom-safe">
+    <text wx:if="{{error}}" class="form-error" aria-role="alert">{{error}}</text>
+    <button wx:if="{{!editing}}" class="text-button next-entry" disabled="{{saving || choosing}}" data-next="yes" bindtap="save">保存并在这里再记一件</button>
+    <button class="primary-button save-button" hover-class="button-pressed" loading="{{saving}}" disabled="{{saving || choosing}}" bindtap="save">{{saving ? '正在保存' : (familyId ? '保存到家庭物品' : '保存到个人物品')}}</button>
+  </view>
+</view>

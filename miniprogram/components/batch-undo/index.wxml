@@ -1,0 +1,4 @@
+<view wx:if="{{batch}}" class="undo">
+  <button disabled="{{busy}}" loading="{{busy}}" bindtap="undo">撤销上次{{batch.packing ? '装箱' : '取出'}} · {{batch.count}} 件</button>
+  <text wx:if="{{error}}" aria-role="alert">{{error}}</text>
+</view>

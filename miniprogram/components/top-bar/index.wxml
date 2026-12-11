@@ -1,0 +1,10 @@
+<view class="bar {{brand ? 'bar--brand' : ''}}" style="padding-top: {{inset}}px">
+  <view class="bar-row">
+    <view class="bar-start">
+      <view wx:if="{{brand}}" class="drawer" aria-hidden="true"><view></view><view></view></view>
+      <button wx:if="{{back}}" class="nav-back" aria-label="返回" disabled="{{locked}}" bindtap="goBack"><view class="back-chevron"></view></button>
+      <text wx:if="{{title}}" class="heading" aria-role="heading">{{title}}</text>
+    </view>
+    <button wx:if="{{action}}" class="nav-action" disabled="{{locked}}" bindtap="act">{{action}}</button>
+  </view>
+</view>

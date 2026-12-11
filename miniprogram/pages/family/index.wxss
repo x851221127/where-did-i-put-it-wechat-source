@@ -1,0 +1,8 @@
+.family-page { padding: 28rpx 46rpx calc(48rpx + env(safe-area-inset-bottom)); }
+.section-title { font-size: 38rpx; margin: 30rpx 0 14rpx; }
+.hint { display: block; color: #655e59; line-height: 1.6; margin-bottom: 22rpx; }
+.person { display: flex; align-items: center; justify-content: space-between; min-height: 80rpx; border-bottom: 1rpx solid #ded7d1; }
+.person .muted, .person .text-button, .footnote { font-size: 27rpx; }
+.name-input { padding: 0 22rpx; height: 84rpx; margin: 24rpx 0; border-radius: 14rpx; background: #ede8e4; }
+.leave, .footnote, .error { margin-top: 26rpx; }
+.error { color: #7b2938; }

@@ -1,0 +1,57 @@
+@import './assets/song.wxss';
+
+page {
+  background: #f8f5f1;
+  color: #24201e;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 31rpx;
+  line-height: 1.5;
+}
+view, button, input, image { box-sizing: border-box; }
+button { color: inherit; font-family: inherit; }
+button::after { border: 0; }
+.song {
+  font-family: 'Local Song', 'Songti SC', STSong, SimSun, 'Noto Serif CJK SC', serif;
+  font-weight: 700;
+}
+.muted { color: #655e59; }
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 30rpx;
+  min-height: 84rpx;
+  border-radius: 14rpx;
+  background: #7b2938;
+  color: #fffaf7;
+  font-size: 35rpx;
+  line-height: 1.35;
+}
+.primary-button[disabled] { background: #98626c; color: #fffaf7; }
+.button-pressed { background: #63212c; }
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 9rpx 12rpx;
+  min-height: 64rpx;
+  border-radius: 0;
+  background: transparent;
+  color: #7b2938;
+  font-size: 30rpx;
+  line-height: 1.35;
+}
+.text-button[disabled] { background: transparent; color: #927e7e; }
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 32rpx 56rpx;
+  text-align: center;
+  color: #655e59;
+}
+.state-title { color: #24201e; font-size: 37rpx; }
+.state-action { margin-top: 11rpx; }
+.bottom-safe { padding-bottom: calc(25rpx + env(safe-area-inset-bottom)); }

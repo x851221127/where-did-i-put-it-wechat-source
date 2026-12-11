@@ -1,0 +1,27 @@
+.detail { padding: 34rpx 26rpx calc(45rpx + env(safe-area-inset-bottom)); }
+.detail-name { display: block; margin: 0 17rpx 47rpx; font-size: 65rpx; line-height: 1.23; overflow-wrap: anywhere; }
+.detail-photo { aspect-ratio: 0.95; overflow: hidden; border-radius: 5rpx; }
+.location-block { margin: 50rpx 18rpx 0; padding-bottom: 47rpx; border-bottom: 1px solid #d1c9c3; }
+.location-label { font-size: 29rpx; }
+.location-path { display: flex; align-items: flex-start; gap: 24rpx; margin-top: 23rpx; font-size: 35rpx; overflow-wrap: anywhere; }
+.path-separator { padding: 0 5rpx; color: #7b2938; }
+.pin { position: relative; flex: none; width: 35rpx; height: 35rpx; margin: 5rpx 1rpx 0 7rpx; border: 3rpx solid #7b2938; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.pin::after { position: absolute; top: 50%; left: 50%; width: 10rpx; height: 10rpx; border: 2rpx solid #7b2938; border-radius: 50%; content: ''; transform: translate(-50%, -50%); }
+.life-panel { display: flex; flex-direction: column; align-items: stretch; gap: 8rpx; margin: 24rpx 18rpx; padding: 22rpx; background: #ede8e4; border-radius: 14rpx; }
+.life-panel .move-input, .date-value { padding: 12rpx; background: #fffaf7; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 18rpx; }
+.aliases { display: block; margin: 12rpx 18rpx; overflow-wrap: anywhere; }
+.move-link { margin-top: 18rpx; }
+.move-form, .move-history { margin-top: 28rpx; }
+.move-input { height: 80rpx; padding: 0 16rpx; margin: 6rpx 0 14rpx; background: #ede8e4; border-radius: 12rpx; }
+.room-options { white-space: nowrap; margin: 0 0 18rpx; }
+.room-choice { display: inline-block; margin: 0 10rpx 0 0; padding: 6rpx 18rpx; font-size: 26rpx; color: #7b2938; background: #ede8e4; }
+.move-actions { display: flex; justify-content: flex-end; gap: 20rpx; }
+.move-error { display: block; color: #7b2938; }
+.move-history { padding: 0 18rpx; }
+.move-entry text { display: block; margin-top: 6rpx; overflow-wrap: anywhere; }
+.move-entry { margin-top: 16rpx; }
+.saved-status { display: flex; align-items: center; gap: 28rpx; margin: 45rpx 18rpx 0; font-size: 31rpx; }
+.cloud-icon { position: relative; width: 55rpx; height: 29rpx; margin-top: 8rpx; border: 3rpx solid #7b2938; border-radius: 18rpx; }
+.cloud-top { position: absolute; top: -13rpx; left: 12rpx; width: 32rpx; height: 21rpx; border: 3rpx solid #7b2938; border-bottom: 0; border-radius: 20rpx 20rpx 0 0; background: #f8f5f1; }
+.check { position: absolute; top: 3rpx; left: 18rpx; width: 18rpx; height: 9rpx; border-bottom: 3rpx solid #7b2938; border-left: 3rpx solid #7b2938; transform: rotate(-45deg); }

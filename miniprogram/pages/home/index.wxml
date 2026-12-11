@@ -1,0 +1,76 @@
+<top-bar title="收哪儿了" brand="{{true}}" action="家庭管理" bind:action="openFamily" />
+
+<view class="scope-switch">
+  <button class="scope {{!familyId ? 'scope-active' : ''}}" data-scope="personal" bindtap="selectScope" aria-selected="{{!familyId}}">个人物品</button>
+  <button class="scope {{familyId ? 'scope-active' : ''}}" data-scope="family" bindtap="selectScope" aria-selected="{{!!familyId}}">家庭物品</button>
+</view>
+
+<view class="archive-nav">
+  <button wx:if="{{!archived}}" class="text-button boxes-link" disabled="{{sharing}}" bindtap="openBoxes">收纳箱</button>
+  <button wx:if="{{!archived}}" class="text-button" disabled="{{sharing}}" data-page="audit" bindtap="openOrganizer">房间盘点</button>
+  <button wx:if="{{!archived}}" class="text-button" disabled="{{sharing}}" data-page="merge" bindtap="openOrganizer">合并位置</button>
+  <text wx:if="{{archived}}" class="song">归档物品</text>
+  <button class="text-button" disabled="{{sharing}}" bindtap="toggleArchive">{{archived ? '返回日常清单' : '查看归档'}}</button>
+</view>
+<view wx:if="{{!archived && !selecting}}" class="undo-entry"><batch-undo family-id="{{familyId}}" bind:undone="onUndone" /></view>
+<view wx:if="{{!archived && drafts.length}}" class="local-drafts">
+  <button wx:for="{{drafts}}" wx:key="id" class="text-button" data-id="{{item.id}}" bindtap="resumeDraft">继续本机草稿 · {{item.name}}</button>
+</view>
+<view class="search-box">
+  <view class="search-icon" aria-hidden="true"></view>
+  <input class="search-input" value="{{query}}" bindinput="search" disabled="{{sharing}}" bindconfirm="reload" confirm-type="search" maxlength="80" placeholder="搜索名称、别名或位置" placeholder-class="search-placeholder" aria-label="搜索名称、别名或位置" />
+  <button wx:if="{{query}}" class="clear-search" bindtap="clearSearch" aria-label="清空搜索">×</button>
+</view>
+
+<scroll-view scroll-x class="rooms-scroll" aria-label="房间筛选">
+  <view class="rooms">
+    <button class="room {{!room ? 'room--selected' : ''}}" data-room="" bindtap="selectRoom"><text class="room-name">全部</text></button>
+    <button wx:for="{{rooms}}" wx:key="*this" class="room {{item === room ? 'room--selected' : ''}}" data-room="{{item}}" bindtap="selectRoom" aria-selected="{{item === room}}">
+      <text class="room-name">{{item}}</text>
+    </button>
+  </view>
+</scroll-view>
+<button wx:if="{{roomsError}}" class="text-button" bindtap="refreshRooms">房间加载失败，点此重试</button>
+
+<view class="home-content">
+  <view wx:if="{{items.length}}" class="items-grid">
+    <button wx:for="{{items}}" wx:key="_id" class="item-card" disabled="{{selectionMode === 'pack' && !!item.loan}}" data-id="{{item._id}}" bindtap="openItem" bindlongpress="startSelection">
+      <view wx:if="{{selecting && (selectionMode !== 'pack' || !item.loan)}}" class="mark {{selected[item._id] ? 'marked' : ''}}">{{selected[item._id] ? '✓' : ''}}</view>
+      <view class="item-photo">
+        <private-photo record-id="{{item.hasPhoto ? item._id : ''}}" revision="{{item.revision}}" label="{{item.name}}" lazy="{{true}}" />
+      </view>
+      <text class="item-name song">{{item.name}}</text>
+      <text wx:if="{{item.loan}}" class="item-location loan-line">借给 {{item.loan.borrower}} · {{item.loan.date}}</text>
+      <text wx:else class="item-location muted">{{item.room}} · {{item.location}}</text>
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">正在查找物品…</view>
+  <view wx:elif="{{error && !items.length}}" class="state">
+    <text>{{error}}</text>
+    <button class="text-button state-action" bindtap="reload">重试</button>
+  </view>
+  <view wx:elif="{{!items.length}}" class="state">
+    <text class="song state-title">{{query || room ? '没有找到物品' : (archived ? '还没有归档物品' : '还没有物品')}}</text>
+    <text wx:if="{{!archived || query || room}}">{{query || room ? '换个关键词或房间试试' : '点「记一下」，记下第一件物品的位置'}}</text>
+  </view>
+
+  <view wx:if="{{moreLoading}}" class="more-status muted">正在加载…</view>
+  <button wx:elif="{{error && items.length}}" class="text-button more-status" bindtap="loadMore">重试加载更多</button>
+</view>
+
+<view wx:if="{{!archived}}" class="home-dock bottom-safe">
+  <text wx:if="{{batchError}}" class="batch-error" aria-role="alert">{{batchError}}</text>
+  <block wx:if="{{selecting}}">
+    <button class="text-button" disabled="{{sharing}}" bindtap="cancelSelection">取消</button>
+    <button wx:if="{{selectionMode === 'pack'}}" class="primary-button" disabled="{{!count}}" bindtap="choosePackBox">选择收纳箱（{{count}}）</button>
+    <button wx:else class="primary-button" disabled="{{!count || sharing}}" loading="{{sharing}}" bindtap="shareSelected">移入家庭（{{count}}）</button>
+  </block>
+  <block wx:elif="{{items.length}}">
+    <button class="text-button" data-mode="pack" bindtap="startSelection">批量装箱</button>
+    <button wx:if="{{!familyId}}" class="text-button" data-mode="share" bindtap="startSelection">批量共享</button>
+  </block>
+  <button wx:if="{{!selecting}}" class="primary-button add-button" hover-class="button-pressed" bindtap="addItem">
+    <view class="plus" aria-hidden="true"></view><text>记一下</text>
+  </button>
+</view>

@@ -1,0 +1,19 @@
+:host { display: block; width: 100%; height: 100%; }
+.photo, .photo-image { display: block; width: 100%; height: 100%; }
+.photo { position: relative; overflow: hidden; background: #ece5df; }
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  width: 100%;
+  height: 100%;
+  color: #8b756b;
+}
+.image-icon { position: relative; width: 46rpx; height: 40rpx; border: 2rpx solid; border-radius: 6rpx; overflow: hidden; }
+.image-icon::before { position: absolute; top: 7rpx; right: 8rpx; width: 7rpx; height: 7rpx; border: 2rpx solid; border-radius: 50%; content: ''; }
+.image-icon::after { position: absolute; top: 20rpx; left: 4rpx; width: 35rpx; height: 35rpx; border: 2rpx solid; border-radius: 4rpx; content: ''; transform: rotate(45deg); }
+.placeholder-label { color: #6b5b53; font-size: 25rpx; }
+.photo-action { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; background: transparent; }
+.photo-action::after { border: 0; }

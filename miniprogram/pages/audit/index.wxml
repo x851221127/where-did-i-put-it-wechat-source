@@ -1,0 +1,28 @@
+<top-bar title="房间盘点" back="{{true}}" bind:back="goBack" />
+<view class="organizer">
+  <picker wx:if="{{rooms.length}}" range="{{rooms}}" value="{{roomIndex}}" disabled="{{busy}}" bindchange="selectRoom"><view class="choice">盘点房间 · {{room}} ▾</view></picker>
+  <text wx:elif="{{!busy && !error}}" class="muted">清单里还没有可盘点的房间。</text>
+  <block wx:if="{{room}}">
+    <view wx:if="{{!head}}" class="actions"><button class="primary-button" disabled="{{busy}}" bindtap="start">开始盘点</button></view>
+    <text wx:elif="{{head.status === 'building'}}" class="summary">正在整理清单 · {{head.total}} 件</text>
+    <block wx:else>
+      <text class="summary song">{{head.status === 'done' ? '盘点结束' : '盘点中'}} · 已找到 {{head.found}} / {{head.total}} 件</text>
+      <text wx:if="{{head.status === 'done'}}" class="muted">待核对 {{head.total - head.found}} 件</text>
+      <view wx:if="{{head.status === 'done'}}">
+        <text wx:if="{{!rows.length && head.total > head.found}}" class="muted">此页的物品已全部找到。</text>
+        <view wx:for="{{rows}}" wx:key="id" class="row"><text>{{item.name}}</text><text class="muted">{{item.location}}</text></view>
+      </view>
+      <block wx:else>
+        <button wx:for="{{rows}}" wx:key="id" class="row" data-id="{{item.id}}" disabled="{{busy}}" bindtap="mark">
+          <view><text>{{item.name}}</text><text class="muted">{{item.location}}</text></view><text class="mark">{{item.found ? '✓ 已找到' : '标记找到'}}</text>
+        </button>
+      </block>
+      <view wx:if="{{head.pages > 1 && (head.status !== 'done' || head.total > head.found)}}" class="actions"><button class="text-button" data-delta="-1" bindtap="changePage" disabled="{{busy || !page}}">上一页</button>
+          <text>{{page + 1}} / {{head.pages}}</text><button class="text-button" data-delta="1" bindtap="changePage" disabled="{{busy || page + 1 >= head.pages}}">下一页</button></view>
+      <view class="actions"><button wx:if="{{head.status === 'active'}}" class="primary-button" disabled="{{busy}}" bindtap="finish">结束盘点</button>
+        <button wx:else class="text-button" disabled="{{busy}}" bindtap="start">重新盘点</button></view>
+    </block>
+    <text wx:if="{{!head || head.status === 'active'}}" class="muted">盘点当前房间的在库物品，含箱内物品。借出和归档物品不计入。</text>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}<button class="text-button" bindtap="refresh">刷新</button></view>
+</view>

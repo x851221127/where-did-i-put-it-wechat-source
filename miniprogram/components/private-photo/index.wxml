@@ -1,0 +1,9 @@
+<view class="photo">
+  <image wx:if="{{src}}" class="photo-image" src="{{src}}" mode="{{mode}}" aria-label="{{label}}" binderror="imageError" />
+  <view wx:else class="photo-placeholder">
+    <view class="image-icon" aria-hidden="true"></view>
+    <text wx:if="{{failed && retryable}}" class="placeholder-label">重试加载照片</text>
+    <text wx:elif="{{!recordId && !tempPath && emptyLabel}}" class="placeholder-label">{{emptyLabel}}</text>
+  </view>
+  <button wx:if="{{retryable && failed && recordId && !tempPath}}" class="photo-action" aria-label="重试加载照片" catchtap="loadPhoto"></button>
+</view>

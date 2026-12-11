@@ -1,0 +1,45 @@
+<top-bar title="{{packing ? '选择收纳箱' : '收纳箱'}}" back="{{true}}" locked="{{busy}}" bind:back="goBack" />
+<view class="boxes-page">
+  <view wx:if="{{form}}">
+    <text class="muted">箱名</text><input class="box-input" value="{{name}}" data-field="name" bindinput="input" maxlength="40" placeholder="例如：露营箱" disabled="{{busy}}" />
+    <text class="muted">所在房间或区域</text><input class="box-input" value="{{room}}" data-field="room" bindinput="input" maxlength="24" placeholder="例如：储藏室、后备箱" disabled="{{busy}}" />
+    <button class="primary-button" bindtap="save" loading="{{busy}}" disabled="{{busy}}">{{box ? '保存整箱位置' : '创建收纳箱'}}</button>
+  </view>
+  <view wx:elif="{{loading}}" class="state">正在读取收纳箱…</view>
+  <view wx:elif="{{unpackForm}}">
+    <text class="box-title song">从「{{box.name}}」取出 {{count}} 件</text>
+    <text class="muted">放到哪个房间或区域</text>
+    <input class="box-input" value="{{toRoom}}" data-field="toRoom" bindinput="input" maxlength="24" placeholder="例如：车库" disabled="{{busy}}" />
+    <text class="muted">具体位置</text>
+    <input class="box-input" value="{{toLocation}}" data-field="toLocation" bindinput="input" maxlength="100" placeholder="例如：置物架第二层" disabled="{{busy}}" />
+    <view class="box-actions">
+      <button class="text-button" disabled="{{busy}}" bindtap="goBack">返回勾选</button>
+      <button class="primary-button" disabled="{{busy}}" loading="{{busy}}" bindtap="unpackSelected">确认取出 {{count}} 件</button>
+    </view>
+  </view>
+  <block wx:elif="{{box}}">
+    <batch-undo wx:if="{{!selecting}}" family-id="{{familyId}}" version="{{undoVersion || 0}}" bind:undone="refresh" />
+    <text class="box-title song">{{box.name}}</text><text class="muted">{{box.room}}</text>
+    <view wx:if="{{selecting}}" class="box-actions">
+      <button class="text-button" disabled="{{busy}}" bindtap="resetUnpack">取消</button>
+      <button class="primary-button" disabled="{{busy || !count}}" bindtap="showUnpackForm">填写取出去向（{{count}}）</button>
+    </view>
+    <view wx:else class="box-actions">
+      <button class="text-button" disabled="{{busy}}" bindtap="startForm">移动整箱</button>
+      <button class="text-button" disabled="{{busy}}" bindtap="newItem">在箱内记一件</button>
+      <button wx:if="{{items.length}}" class="text-button" disabled="{{busy}}" bindtap="startUnpack">批量取出</button>
+    </view>
+    <button wx:for="{{items}}" wx:key="_id" class="box-row" data-id="{{item._id}}" bindtap="openItem" disabled="{{busy || (selecting && !!item.loan)}}">
+      <text>{{item.name}}</text><text class="muted">{{item.loan ? '借给 ' + item.loan.borrower : (selecting ? (selected[item._id] ? '✓ 已选' : '未选') : '›')}}</text>
+    </button>
+    <text wx:if="{{!items.length && !error}}" class="muted">箱内暂无物品。可在这里记一件，或从首页批量装箱。</text>
+    <button wx:if="{{more}}" class="text-button" bindtap="loadMore" disabled="{{busy}}">加载更多</button>
+  </block>
+  <block wx:else>
+    <text wx:if="{{packCount}}" class="muted">为 {{packCount}} 件物品选择收纳箱</text>
+    <button wx:for="{{boxes}}" wx:key="id" class="box-row" data-id="{{item.id}}" disabled="{{busy}}" bindtap="selectBox">{{item.name}}<text class="muted">{{item.room}} ›</text></button>
+    <button class="primary-button create" disabled="{{busy}}" bindtap="startForm">创建收纳箱</button>
+  </block>
+  <view wx:if="{{batchError}}" class="error" aria-role="alert">{{batchError}}<button wx:if="{{unpackForm}}" class="text-button" disabled="{{busy}}" bindtap="refresh">刷新箱内清单</button></view>
+  <view wx:if="{{error}}" class="error" aria-role="alert">{{error}}<button wx:if="{{reselect}}" class="text-button" disabled="{{busy}}" bindtap="reselectItems">返回清单重选</button><button wx:elif="{{!form}}" class="text-button" disabled="{{busy}}" bindtap="refresh">刷新</button></view>
+</view>

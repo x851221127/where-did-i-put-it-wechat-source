@@ -1,0 +1,19 @@
+<top-bar title="合并位置" back="{{true}}" bind:back="goBack" />
+<view class="organizer">
+  <view wx:if="{{job}}" class="summary"><text>{{job.status === 'running' ? '正在合并' : '上次合并'}} · 已更新 {{job.updated}} 件</text>
+    <view class="muted">{{job.room}} › {{job.location}} → {{job.toRoom}} › {{job.toLocation}}</view>
+    <text wx:if="{{job.skipped}}" class="muted">保留已变更的 {{job.skipped}} 件</text></view>
+  <button wx:if="{{job.status === 'running'}}" class="primary-button" disabled="{{busy}}" loading="{{busy}}" bindtap="resume">继续合并</button>
+  <block wx:elif="{{source}}">
+    <text class="field-label">原位置</text><picker range="{{places}}" range-key="label" value="{{sourceIndex}}" disabled="{{busy}}" bindchange="sourceChanged">
+      <view class="choice">{{source.label}} · {{source.count}} 件 ▾</view></picker>
+    <text class="field-label">合并到</text><picker range="{{places}}" range-key="label" disabled="{{busy}}" bindchange="targetChanged">
+      <view class="choice">选用已有位置 ▾</view></picker>
+    <text class="field-label">目标房间</text><input class="choice" value="{{toRoom}}" data-field="toRoom" maxlength="24" disabled="{{busy}}" bindinput="input"/>
+    <text class="field-label">目标具体位置</text><input class="choice" placeholder="填写统一后的名称" value="{{toLocation}}" data-field="toLocation" maxlength="100" disabled="{{busy}}" bindinput="input"/>
+    <text class="muted">包括该位置的借出和归档物品。箱内物品随收纳箱移动。</text>
+    <view class="actions"><button class="primary-button" disabled="{{busy}}" loading="{{busy}}" bindtap="merge">合并位置</button></view>
+  </block>
+  <text wx:elif="{{!busy && !error}}" class="muted">当前清单还没有箱外物品的位置。</text>
+  <view wx:if="{{error}}" class="error">{{error}}<button class="text-button" bindtap="refresh">刷新</button></view>
+</view>

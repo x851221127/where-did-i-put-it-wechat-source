@@ -1,0 +1,8 @@
+.boxes-page { padding: 30rpx 42rpx; }
+.box-title { display: block; font-size: 43rpx; }
+.box-input { height: 84rpx; padding: 0 20rpx; margin: 8rpx 0 30rpx; border-radius: 12rpx; background: #ede8e4; }
+.box-row { display: flex; align-items: center; justify-content: space-between; gap: 18rpx; width: 100%; margin: 0; padding: 20rpx 0; border-bottom: 1rpx solid #ded6ce; border-radius: 0; text-align: left; background: transparent; line-height: 1.5; font-size: 32rpx; }
+.box-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18rpx; margin: 20rpx 0; }
+.box-row .muted { font-size: 26rpx; }
+.create, .error { margin-top: 36rpx; }
+.error { color: #7b2938; }

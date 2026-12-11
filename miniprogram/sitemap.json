@@ -1,0 +1,4 @@
+{
+  "desc": "个人物品记录不参与微信搜索索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

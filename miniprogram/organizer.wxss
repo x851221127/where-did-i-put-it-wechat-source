@@ -1,0 +1,10 @@
+.organizer { padding: 24rpx 38rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.organizer .field-label { display: block; margin: 24rpx 0 8rpx; color: #655e59; font-size: 28rpx; }
+.choice { display: block; padding: 20rpx; border-radius: 12rpx; background: #ede8e4; overflow-wrap: anywhere; }
+.organizer input.choice { height: 84rpx; margin-bottom: 12rpx; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14rpx; margin: 26rpx 0; }
+.summary { display: block; margin: 24rpx 0 14rpx; font-size: 34rpx; }
+.row { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12rpx; margin: 0; padding: 18rpx 0; line-height: 1.5; border-bottom: 1rpx solid #d9d0ca; border-radius: 0; text-align: left; background: transparent; font-size: 30rpx; }
+.row text { display: block; }
+.mark { flex: none; color: #7b2938; }
+.error { color: #7b2938; }

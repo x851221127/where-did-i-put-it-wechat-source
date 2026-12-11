@@ -1,0 +1,9 @@
+{
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 140,
+  "usingComponents": {
+    "top-bar": "/components/top-bar/index",
+    "private-photo": "/components/private-photo/index",
+    "batch-undo": "/components/batch-undo/index"
+  }
+}

@@ -1,0 +1,32 @@
+<top-bar title="家庭共享" back="{{true}}" locked="{{busy}}" bind:back="goBack" />
+<view wx:if="{{loading}}" class="state">正在读取家庭信息…</view>
+<view wx:elif="{{loadError}}" class="state">
+  <text>{{loadError}}</text><button class="text-button" bindtap="refresh">重试</button>
+</view>
+<view wx:else class="family-page">
+  <block wx:if="{{family}}">
+    <text wx:if="{{invite}}" class="hint">你已加入一个家庭。</text>
+    <button class="primary-button" bindtap="openItems">查看家庭物品</button>
+    <view class="section-title song">家庭成员（{{family.members.length}}）</view>
+    <view class="person" wx:for="{{family.members}}" wx:key="key">
+      <text>{{item.name}}{{item.self ? '（我）' : ''}}</text>
+      <text wx:if="{{item.owner}}" class="muted">创建人</text>
+      <button wx:elif="{{family.isOwner}}" class="text-button" disabled="{{busy}}" data-action="remove" data-key="{{item.key}}" bindtap="act">移除</button>
+    </view>
+    <block wx:if="{{family.isOwner}}">
+      <view class="section-title song">邀请家人</view>
+      <text class="hint">每份邀请可供一人加入，24 小时内有效。生成新邀请后，上一份失效。</text>
+      <button wx:if="{{outgoing}}" class="primary-button" open-type="share">发送给微信好友</button>
+      <button class="text-button" disabled="{{busy}}" data-action="invite" bindtap="act">{{outgoing ? '重新生成邀请' : '生成家庭邀请'}}</button>
+    </block>
+    <button wx:else class="text-button leave" disabled="{{busy}}" data-action="leave" bindtap="act">退出家庭</button>
+  </block>
+  <block wx:else>
+    <view class="section-title song">{{invite ? '家人邀请你加入' : '创建我的家庭'}}</view>
+    <text class="hint">家庭成员可以一起记录、查找和编辑家庭物品。个人清单里的物品可逐条移入家庭。</text>
+    <input class="name-input" value="{{name}}" maxlength="16" placeholder="你在家里的称呼" aria-label="你在家里的称呼" bindinput="updateName" disabled="{{busy}}" />
+    <button class="primary-button" disabled="{{busy}}" data-action="{{invite ? 'join' : 'create'}}" bindtap="act">{{invite ? '接受邀请并加入' : '创建家庭'}}</button>
+    <text wx:if="{{!invite}}" class="hint footnote">已有家人创建家庭？打开对方发来的微信邀请即可加入。</text>
+  </block>
+  <view wx:if="{{error}}" class="error" aria-role="alert">{{error}}</view>
+</view>
